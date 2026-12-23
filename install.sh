@@ -138,6 +138,7 @@ sudo pacman -S --needed $VALID_PKGS
 # Hyprland 0.56.2 (pinned from Arch Linux Archive)
 # ============================================================
 
+: << 'EOF'
 install_hyprland_056() {
   local packages=(
     "https://archive.archlinux.org/packages/h/hyprland/hyprland-0.56.2-4-x86_64.pkg.tar.zst"
@@ -170,6 +171,7 @@ install_hyprland_056() {
 
 # Call it somewhere in your main flow
 install_hyprland_056
+EOF
 
 echo "Floorp Browser installation skipped. Recommended to install via Flatpak."
 
