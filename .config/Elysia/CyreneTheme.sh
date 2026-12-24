@@ -4,14 +4,14 @@ THEME_STATE_DIR="$HOME/.config/hypr"
 LIGHT_FILE="$THEME_STATE_DIR/Light.txt"
 DARK_FILE="$THEME_STATE_DIR/Dark.txt"
 VISUALIZER_ELY="$HOME/.config/Elysia/widgets/visualizer/light/visualizer"
-HYPER_CONF="$HOME/.config/hypr/variables.conf"
+HYPER_CONF="$HOME/.config/hypr/variables.lua"
 APPLICATIONS="$HOME/.config/hypr/applications.conf"
 
 apply_light_theme() {
     echo "Applying Light Theme..."
 
     # Update Hyprland colors for Light theme
-    sed -i -E 's/^( *col\.active_border *= *rgb\()[^)]+(\))$/\1'"eb71dc"'\2/' "$HYPER_CONF"
+    sed -i -E 's/^([[:space:]]*(\["col\.)?active_border("\])?[[:space:]]*=[[:space:]]*"rgb\()[^)]*(\)")/\1'"eb71dc"'\4/' "$HYPER_CONF"
     kitty +kitten themes --reload-in=all "Elysia"
     hyprctl reload
 

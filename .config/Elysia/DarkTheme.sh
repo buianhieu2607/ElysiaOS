@@ -7,7 +7,7 @@ SWAYNC_DARK_STYLE="$HOME/.config/swaync/Dark/style.css"
 THEME_STATE_DIR="$HOME/.config/hypr"
 LIGHT_FILE="$THEME_STATE_DIR/Light.txt"
 DARK_FILE="$THEME_STATE_DIR/Dark.txt"
-HYPER_CONF="$HOME/.config/hypr/variables.conf"
+HYPER_CONF="$HOME/.config/hypr/variables.lua"
 VISUALIZER_HOC="$HOME/.config/Elysia/widgets/visualizer/dark/visualizer"
 APPLICATIONS="$HOME/.config/hypr/applications.conf"
 
@@ -15,7 +15,7 @@ apply_dark_theme() {
     echo "Applying Dark Theme..."
 
     # Update Hyprland colors for Dark theme
-    sed -i -E 's/^( *col\.active_border *= *rgb\()[^)]+(\))$/\1'"7077bd"'\2/' "$HYPER_CONF"
+    sed -i -E 's/^([[:space:]]*(\["col\.)?active_border("\])?[[:space:]]*=[[:space:]]*"rgb\()[^)]*(\)")/\1'"7077bd"'\4/' "$HYPER_CONF"
     kitty +kitten themes --reload-in=all "HoC Elysia"
     hyprctl reload
 
